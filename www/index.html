@@ -3,120 +3,258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#121212">
     <title>Big Text Signboard</title>
     <style>
         :root {
             --bg-color: #000000;
             --text-color: #FFDE00;
+            --accent-color: #FFDE00;
+            --surface-color: #1e1e1e;
+            --border-color: #333333;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body, html {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font-stack);
             background-color: var(--bg-color);
             color: var(--text-color);
-            transition: background-color 0.2s, color 0.2s;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* Input Screen Setup */
+        /* ================================
+           SCREEN 1: Input & Controls
+           ================================ */
         #input-screen {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            width: 100%;
             height: 100%;
-            padding: 20px;
-            padding-top: calc(20px + env(safe-area-inset-top));
-            padding-bottom: calc(20px + env(safe-area-inset-bottom));
-            padding-left: calc(20px + env(safe-area-inset-left));
-            padding-right: calc(20px + env(safe-area-inset-right));
+            overflow-y: auto;
+            padding: 18px;
+            padding-top: calc(18px + env(safe-area-inset-top));
+            padding-bottom: calc(18px + env(safe-area-inset-bottom));
+            padding-left: calc(18px + env(safe-area-inset-left));
+            padding-right: calc(18px + env(safe-area-inset-right));
             background-color: #121212;
             color: #ffffff;
         }
 
+        .panel {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0 2px;
+        }
+
         .title {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .char-count {
+            font-size: 0.78rem;
+            color: #888888;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 1px solid #383838;
+            color: #bbbbbb;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .clear-btn:hover, .clear-btn:active {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            border-color: #555555;
         }
 
         textarea {
             width: 100%;
-            max-width: 500px;
-            height: 140px;
-            padding: 18px;
-            font-size: 1.3rem;
-            border: 2px solid #333;
-            border-radius: 12px;
-            background-color: #222;
-            color: #fff;
-            resize: none;
-            margin-bottom: 20px;
-            outline: none;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.3;
-        }
-
-        textarea:focus {
-            border-color: #FFDE00;
-        }
-
-        /* Theme Selector Styling */
-        .theme-container {
-            margin-bottom: 30px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .theme-btn {
-            padding: 10px 14px;
-            font-size: 0.9rem;
+            height: 120px;
+            padding: 15px;
+            font-size: 1.25rem;
             font-weight: 600;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            cursor: pointer;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            background-color: var(--surface-color);
+            color: #ffffff;
+            resize: none;
+            outline: none;
+            font-family: var(--font-stack);
+            line-height: 1.3;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .theme-yb { background-color: #000; color: #FFDE00; border-color: #333; }
-        .theme-wb { background-color: #000; color: #fff; border-color: #333; }
-        .theme-bw { background-color: #fff; color: #000; border-color: #ccc; }
-        .theme-bc { background-color: #F5EBD8; color: #30271F; border-color: #ccc; }
-
-        .theme-btn.active {
-            border-color: #00bcd4;
-            box-shadow: 0 0 8px rgba(0,188,212,0.6);
+        textarea::placeholder {
+            color: #666666;
+            font-weight: 400;
         }
 
+        textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 222, 0, 0.12);
+        }
+
+        /* Section Labels */
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #999999;
+            margin-bottom: -6px;
+            padding-left: 2px;
+        }
+
+        /* Theme Swatch Grid */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .theme-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 6px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            min-height: 52px;
+            font-family: var(--font-stack);
+        }
+
+        .theme-btn:active {
+            transform: scale(0.96);
+        }
+
+        .theme-sample {
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-name {
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-top: 4px;
+            opacity: 0.85;
+            white-space: nowrap;
+        }
+
+        .theme-btn.active {
+            border-color: #00e5ff;
+            box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.25), 0 0 14px rgba(0, 229, 255, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Options Row */
+        .options-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #cccccc;
+            background-color: var(--surface-color);
+            border: 1.5px solid #333333;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: var(--font-stack);
+            user-select: none;
+        }
+
+        .option-btn.active {
+            background-color: rgba(255, 222, 0, 0.15);
+            border-color: #FFDE00;
+            color: #FFDE00;
+        }
+
+        /* Primary CTA Button */
         .action-btn {
             width: 100%;
-            max-width: 500px;
             padding: 16px;
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
             background-color: #FFDE00;
-            color: #000;
+            color: #000000;
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+            margin-top: 2px;
+            font-family: var(--font-stack);
         }
 
         .action-btn:hover {
-            opacity: 0.9;
+            opacity: 0.94;
         }
 
-        /* Display Screen Setup with strict Safe Area Insets */
+        .action-btn:active {
+            transform: scale(0.985);
+        }
+
+        .hint-text {
+            text-align: center;
+            font-size: 0.72rem;
+            color: #666666;
+        }
+
+        /* ================================
+           SCREEN 2: Fullscreen Signboard
+           ================================ */
         #display-screen {
             display: none;
             width: 100%;
@@ -124,11 +262,13 @@
             position: relative;
             justify-content: center;
             align-items: center;
-            padding-top: calc(15px + env(safe-area-inset-top));
-            padding-bottom: calc(15px + env(safe-area-inset-bottom));
-            padding-left: calc(15px + env(safe-area-inset-left));
-            padding-right: calc(15px + env(safe-area-inset-right));
+            padding-top: calc(14px + env(safe-area-inset-top));
+            padding-bottom: calc(14px + env(safe-area-inset-bottom));
+            padding-left: calc(14px + env(safe-area-inset-left));
+            padding-right: calc(14px + env(safe-area-inset-right));
             overflow: hidden;
+            cursor: pointer;
+            user-select: none;
         }
 
         #text-container {
@@ -144,7 +284,8 @@
             word-break: normal;
             overflow-wrap: normal;
             line-height: 1.05;
-            text-transform: uppercase;
+            font-family: var(--font-stack);
+            transition: transform 0.2s ease;
         }
 
         #text-container div {
@@ -157,20 +298,105 @@
             text-align: center;
         }
 
-        .back-btn {
+        /* Modifier States */
+        #text-container.is-mirrored {
+            transform: scaleX(-1);
+        }
+
+        @keyframes pulseBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.12; }
+        }
+
+        #text-container.is-blinking {
+            animation: pulseBlink 0.9s ease-in-out infinite;
+        }
+
+        /* Overlay Controls Bar (Tap screen to toggle) */
+        #display-controls {
             position: absolute;
-            top: calc(15px + env(safe-area-inset-top));
-            left: calc(15px + env(safe-area-inset-left));
-            background-color: rgba(128, 128, 128, 0.3);
-            color: inherit;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 8px 16px;
-            font-size: 0.9rem;
-            border-radius: 20px;
+            top: calc(14px + env(safe-area-inset-top));
+            left: calc(14px + env(safe-area-inset-left));
+            right: calc(14px + env(safe-area-inset-right));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.22s ease;
+        }
+
+        #display-controls.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ctrl-group {
+            display: flex;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        #display-controls.hidden .ctrl-group {
+            pointer-events: none;
+        }
+
+        .ctrl-btn {
+            background-color: rgba(20, 20, 20, 0.55);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 9px 14px;
+            font-size: 0.85rem;
+            border-radius: 999px;
             cursor: pointer;
-            backdrop-filter: blur(5px);
-            font-weight: bold;
-            z-index: 10;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font-weight: 700;
+            font-family: var(--font-stack);
+            transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.95);
+        }
+
+        .ctrl-btn.active {
+            background-color: rgba(0, 229, 255, 0.85);
+            color: #000000;
+            border-color: #00e5ff;
+        }
+
+        .ctrl-close {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+
+        /* Compact phone tweaks */
+        @media (max-height: 640px) {
+            #input-screen {
+                justify-content: flex-start;
+            }
+            textarea {
+                height: 92px;
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+            .theme-btn {
+                padding: 8px 4px;
+                min-height: 44px;
+            }
+            .panel {
+                gap: 10px;
+            }
+            .action-btn {
+                padding: 13px;
+            }
         }
     </style>
 </head>
@@ -178,54 +404,322 @@
 
     <!-- SCREEN 1: User Input -->
     <div id="input-screen">
-        <div class="title">Enter Text</div>
-        <textarea id="user-input" placeholder="Type here..." autocomplete="off"></textarea>
+        <div class="panel">
+            <div class="header-row">
+                <div class="title">Big Text Signboard</div>
+                <div class="meta-row">
+                    <span id="char-count" class="char-count">0 chars</span>
+                    <button type="button" class="clear-btn" onclick="clearText()">Clear</button>
+                </div>
+            </div>
 
-        <div class="title" style="font-size: 1.1rem; margin-bottom: 10px;">Select Theme</div>
-        <div class="theme-container">
-            <button class="theme-btn theme-yb active" onclick="setTheme('#000000', '#FFDE00', this)">Yellow / Black</button>
-            <button class="theme-btn theme-wb" onclick="setTheme('#000000', '#ffffff', this)">White / Black</button>
-            <button class="theme-btn theme-bw" onclick="setTheme('#ffffff', '#000000', this)">Black / White</button>
-            <button class="theme-btn theme-bc" onclick="setTheme('#F5EBD8', '#30271F', this)">Brown / Cream</button>
+            <textarea id="user-input" placeholder="Type your message here..." autocomplete="off" spellcheck="true"></textarea>
+
+            <div class="section-label">Theme</div>
+            <div class="theme-grid" id="theme-grid">
+                <!-- Swatches injected by JS for single source of truth -->
+            </div>
+
+            <div class="section-label">Display Options</div>
+            <div class="options-row">
+                <button type="button" id="opt-uppercase" class="option-btn active" onclick="toggleOption('uppercase')">AA Upper</button>
+                <button type="button" id="opt-blink" class="option-btn" onclick="toggleOption('blink')">Blink</button>
+                <button type="button" id="opt-mirror" class="option-btn" onclick="toggleOption('mirror')">Mirror</button>
+            </div>
+
+            <button type="button" class="action-btn" onclick="showSignboard()">Display Fullscreen</button>
+            <div class="hint-text">Ctrl/Cmd + Enter to launch &bull; Tap screen to hide/show buttons</div>
         </div>
-
-        <button class="action-btn" onclick="showSignboard()">Display Fullscreen</button>
     </div>
 
     <!-- SCREEN 2: Max-Size Banner -->
-    <div id="display-screen">
-        <button class="back-btn" onclick="hideSignboard()">✕</button>
+    <div id="display-screen" onclick="toggleDisplayControls(event)">
+        <div id="display-controls">
+            <div class="ctrl-group">
+                <button type="button" class="ctrl-btn ctrl-close" onclick="hideSignboard()" title="Back (Esc)">✕</button>
+            </div>
+            <div class="ctrl-group">
+                <button type="button" id="quick-mirror" class="ctrl-btn" onclick="toggleOption('mirror', true)">Mirror</button>
+                <button type="button" id="quick-blink" class="ctrl-btn" onclick="toggleOption('blink', true)">Blink</button>
+                <button type="button" id="quick-fs" class="ctrl-btn" onclick="toggleFullscreen()">Full</button>
+            </div>
+        </div>
         <div id="text-container"></div>
     </div>
 
     <script>
-        let currentBg = "#000000";
-        let currentText = "#FFDE00";
+        // Exact font stack shared between CSS and offscreen canvas ctx.font
+        const FONT_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
-        function setTheme(bg, text, buttonElement) {
-            currentBg = bg;
-            currentText = text;
+        // Single reusable offscreen canvas for fast binary search measurements
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
 
-            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
-            buttonElement.classList.add('active');
+        // High-contrast color themes
+        const THEMES = [
+            { id: 'yb', name: 'Yellow / Black', bg: '#000000', text: '#FFDE00' },
+            { id: 'wb', name: 'White / Black',  bg: '#000000', text: '#FFFFFF' },
+            { id: 'bw', name: 'Black / White',  bg: '#FFFFFF', text: '#000000' },
+            { id: 'gb', name: 'Green / Black',  bg: '#000000', text: '#00FF66' },
+            { id: 'rb', name: 'Red / Black',    bg: '#000000', text: '#FF2A2A' },
+            { id: 'cb', name: 'Cyan / Black',   bg: '#000000', text: '#00E5FF' },
+            { id: 'by', name: 'Black / Yellow', bg: '#FFDE00', text: '#000000' },
+            { id: 'wr', name: 'White / Red',    bg: '#D90429', text: '#FFFFFF' },
+            { id: 'wbl', name: 'White / Blue',  bg: '#0038A8', text: '#FFFFFF' }
+        ];
+
+        const STORAGE_KEY = 'big_text_signboard_v2';
+
+        let state = {
+            themeId: 'yb',
+            uppercase: true,
+            blink: false,
+            mirror: false,
+            text: ''
+        };
+
+        let wakeLock = null;
+        let isDisplaying = false;
+
+        // DOM references
+        const userInput = document.getElementById('user-input');
+        const charCount = document.getElementById('char-count');
+        const themeGrid = document.getElementById('theme-grid');
+        const inputScreen = document.getElementById('input-screen');
+        const displayScreen = document.getElementById('display-screen');
+        const displayControls = document.getElementById('display-controls');
+        const textContainer = document.getElementById('text-container');
+
+        /**
+         * Initialize app state, render theme buttons, restore saved settings
+         */
+        function init() {
+            loadState();
+            renderThemes();
+            userInput.value = state.text;
+            updateCharCount();
+            syncOptionButtons();
+
+            userInput.addEventListener('input', () => {
+                state.text = userInput.value;
+                updateCharCount();
+                saveState();
+            });
+
+            // Keyboard shortcuts: Ctrl/Cmd+Enter to open, Escape to close
+            userInput.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    showSignboard();
+                }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (isDisplaying && e.key === 'Escape') {
+                    hideSignboard();
+                }
+            });
+
+            // Re-acquire wake lock if user returns to tab while signboard is open
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && isDisplaying) {
+                    requestWakeLock();
+                }
+            });
+
+            document.addEventListener('fullscreenchange', updateFullscreenBtn);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    if (THEMES.some(t => t.id === parsed.themeId)) state.themeId = parsed.themeId;
+                    if (typeof parsed.uppercase === 'boolean') state.uppercase = parsed.uppercase;
+                    if (typeof parsed.blink === 'boolean') state.blink = parsed.blink;
+                    if (typeof parsed.mirror === 'boolean') state.mirror = parsed.mirror;
+                    if (typeof parsed.text === 'string') state.text = parsed.text;
+                }
+            } catch (err) {
+                // Ignore storage errors (private mode, quotas)
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                // Ignore storage errors
+            }
+        }
+
+        function renderThemes() {
+            themeGrid.innerHTML = '';
+            THEMES.forEach(theme => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'theme-btn' + (theme.id === state.themeId ? ' active' : '');
+                btn.style.backgroundColor = theme.bg;
+                btn.style.color = theme.text;
+                btn.dataset.themeId = theme.id;
+
+                // Subtle border for pure black swatches on dark UI
+                if (theme.bg === '#000000') {
+                    btn.style.borderColor = theme.id === state.themeId ? '#00e5ff' : '#333333';
+                }
+
+                btn.innerHTML = `
+                    <span class="theme-sample">Aa</span>
+                    <span class="theme-name">${theme.name}</span>
+                `;
+                btn.onclick = () => selectTheme(theme.id);
+                themeGrid.appendChild(btn);
+            });
+        }
+
+        function selectTheme(themeId) {
+            state.themeId = themeId;
+            saveState();
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                const isActive = btn.dataset.themeId === themeId;
+                btn.classList.toggle('active', isActive);
+                const t = THEMES.find(item => item.id === btn.dataset.themeId);
+                if (t && t.bg === '#000000') {
+                    btn.style.borderColor = isActive ? '#00e5ff' : '#333333';
+                } else {
+                    btn.style.borderColor = isActive ? '#00e5ff' : 'rgba(255, 255, 255, 0.12)';
+                }
+            });
+        }
+
+        function updateCharCount() {
+            const len = userInput.value.length;
+            charCount.textContent = len === 1 ? '1 char' : `${len} chars`;
+        }
+
+        function clearText() {
+            userInput.value = '';
+            state.text = '';
+            updateCharCount();
+            saveState();
+            userInput.focus();
+        }
+
+        function toggleOption(key, fromDisplay = false) {
+            state[key] = !state[key];
+            saveState();
+            syncOptionButtons();
+
+            if (isDisplaying) {
+                applyDisplayModifiers();
+                if (key === 'uppercase') {
+                    handleResize();
+                }
+            }
+        }
+
+        function syncOptionButtons() {
+            document.getElementById('opt-uppercase').classList.toggle('active', state.uppercase);
+            document.getElementById('opt-blink').classList.toggle('active', state.blink);
+            document.getElementById('opt-mirror').classList.toggle('active', state.mirror);
+            document.getElementById('quick-blink').classList.toggle('active', state.blink);
+            document.getElementById('quick-mirror').classList.toggle('active', state.mirror);
+        }
+
+        function applyDisplayModifiers() {
+            textContainer.classList.toggle('is-mirrored', state.mirror);
+            textContainer.classList.toggle('is-blinking', state.blink);
+        }
+
+        function toggleDisplayControls(event) {
+            // Do not toggle visibility when tapping one of the control buttons
+            if (event.target.closest('.ctrl-btn')) return;
+            displayControls.classList.toggle('hidden');
+        }
+
+        async function requestWakeLock() {
+            try {
+                if ('wakeLock' in navigator) {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    wakeLock.addEventListener('release', () => {
+                        wakeLock = null;
+                    });
+                }
+            } catch (err) {
+                // Gracefully ignore if unsupported or denied
+            }
+        }
+
+        function releaseWakeLock() {
+            try {
+                if (wakeLock !== null) {
+                    wakeLock.release();
+                    wakeLock = null;
+                }
+            } catch (err) {
+                // Ignore
+            }
+        }
+
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    const el = document.documentElement;
+                    if (el.requestFullscreen) {
+                        el.requestFullscreen().catch(() => {});
+                    }
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (err) {
+                // Ignore if unsupported
+            }
+        }
+
+        function updateFullscreenBtn() {
+            const btn = document.getElementById('quick-fs');
+            if (!btn) return;
+            btn.classList.toggle('active', Boolean(document.fullscreenElement));
+            btn.textContent = document.fullscreenElement ? 'Exit' : 'Full';
         }
 
         function handleResize() {
-            const rawVal = document.getElementById('user-input').value.trim();
-            if (rawVal) {
+            const rawVal = userInput.value.trim();
+            if (rawVal && isDisplaying) {
                 resizeText(rawVal);
             }
         }
 
         function showSignboard() {
-            const val = document.getElementById('user-input').value.trim();
-            if (!val) return;
+            const val = userInput.value.trim();
+            if (!val) {
+                userInput.focus();
+                return;
+            }
 
-            document.documentElement.style.setProperty('--bg-color', currentBg);
-            document.documentElement.style.setProperty('--text-color', currentText);
+            const theme = THEMES.find(t => t.id === state.themeId) || THEMES[0];
+            document.documentElement.style.setProperty('--bg-color', theme.bg);
+            document.documentElement.style.setProperty('--text-color', theme.text);
 
-            document.getElementById('input-screen').style.display = 'none';
-            document.getElementById('display-screen').style.display = 'flex';
+            inputScreen.style.display = 'none';
+            displayScreen.style.display = 'flex';
+            displayControls.classList.remove('hidden');
+            isDisplaying = true;
+
+            applyDisplayModifiers();
+            syncOptionButtons();
+            requestWakeLock();
+
+            // Attempt fullscreen cleanly without blocking display
+            try {
+                if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            } catch (err) {
+                // Ignore
+            }
 
             setTimeout(() => {
                 resizeText(val);
@@ -235,63 +729,64 @@
         }
 
         function hideSignboard() {
-            document.getElementById('input-screen').style.display = 'flex';
-            document.getElementById('display-screen').style.display = 'none';
+            isDisplaying = false;
+            inputScreen.style.display = 'flex';
+            displayScreen.style.display = 'none';
+            document.documentElement.style.setProperty('--bg-color', '#121212');
+            releaseWakeLock();
+
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (err) {
+                // Ignore
+            }
+
             window.removeEventListener('resize', handleResize);
             if (window.visualViewport) window.visualViewport.removeEventListener('resize', handleResize);
         }
 
         /**
          * Dynamic Binary Search Auto-Fit Scaling
-         * Uses clientWidth and clientHeight of container after safe-area padding
+         * Uses exact rendered case and reusable offscreen canvas
          */
         function resizeText(rawText) {
-            const container = document.getElementById('text-container');
-            if (!container || !rawText) return;
+            if (!textContainer || !rawText) return;
 
-            // Measure inner content box after padding & env(safe-area-inset)
-            const rect = container.getBoundingClientRect();
-            // Use nearly all available space while keeping a small safety margin
-            // for browser/font differences across phones, tablets, and PCs.
+            const rect = textContainer.getBoundingClientRect();
             const targetW = rect.width * 0.94;
             const targetH = rect.height * 0.92;
 
             if (targetW <= 0 || targetH <= 0) return;
 
-            // Preserve explicit line breaks entered by user
-            // Measure the exact uppercase text that will be displayed.
-            // Measuring the original lowercase text can underestimate wide words
-            // (for example, AND), causing the rendered line to spill off-screen.
-            const paragraphs = rawText.toUpperCase().split('\n');
+            const processedText = state.uppercase ? rawText.toUpperCase() : rawText;
+            const paragraphs = processedText.split('\n');
 
             let minFont = 1;
             let maxFont = Math.min(1000, Math.max(targetW, targetH));
             let bestFont = minFont;
 
-            // Binary search for maximum font size that safely fits constraints
             while (minFont <= maxFont) {
                 let mid = Math.floor((minFont + maxFont) / 2);
 
                 if (checkFits(paragraphs, mid, targetW, targetH)) {
                     bestFont = mid;
-                    minFont = mid + 1; // Try larger font
+                    minFont = mid + 1;
                 } else {
-                    maxFont = mid - 1; // Too big, scale down
+                    maxFont = mid - 1;
                 }
             }
 
-            // Render text layout at calculated best font size
-            renderLayout(container, paragraphs, bestFont, targetW);
+            renderLayout(textContainer, paragraphs, bestFont, targetW);
         }
 
         /**
-         * Validates if text fits within target width and height limits
+         * Validates if whole-word wrapped text fits within target width and height
          */
         function checkFits(paragraphs, fontSize, maxWidth, maxHeight) {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-
+            measureCtx.font = `900 ${fontSize}px ${FONT_STACK}`;
+            const spaceWidth = measureCtx.measureText(' ').width;
             let totalLines = 0;
 
             for (let p = 0; p < paragraphs.length; p++) {
@@ -304,10 +799,9 @@
                 let currentLineWidth = 0;
 
                 for (let i = 0; i < words.length; i++) {
-                    const wordWidth = ctx.measureText(words[i]).width;
-                    const spaceWidth = ctx.measureText(' ').width;
+                    const wordWidth = measureCtx.measureText(words[i]).width;
 
-                    // If a single word is wider than screen bounds, font is too large
+                    // Prevent any single word from overflowing or breaking mid-word
                     if (wordWidth > maxWidth) return false;
 
                     if (currentLineWidth === 0) {
@@ -327,15 +821,14 @@
         }
 
         /**
-         * Renders the computed line-wrapped text into the DOM container
+         * Renders computed line-wrapped text into the DOM container
          */
         function renderLayout(container, paragraphs, fontSize, maxWidth) {
             container.innerHTML = '';
             container.style.fontSize = fontSize + 'px';
 
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+            measureCtx.font = `900 ${fontSize}px ${FONT_STACK}`;
+            const spaceWidth = measureCtx.measureText(' ').width;
 
             paragraphs.forEach((para) => {
                 const words = para.trim().split(/\s+/).filter(w => w.length > 0);
@@ -351,8 +844,7 @@
                 let currentLineWidth = 0;
 
                 words.forEach((word) => {
-                    const wordWidth = ctx.measureText(word).width;
-                    const spaceWidth = ctx.measureText(' ').width;
+                    const wordWidth = measureCtx.measureText(word).width;
 
                     if (currentLineWidth === 0) {
                         currentLine.push(word);
@@ -377,6 +869,8 @@
                 }
             });
         }
+
+        init();
     </script>
 </body>
 </html>
